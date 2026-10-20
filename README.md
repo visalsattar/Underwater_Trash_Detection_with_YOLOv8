@@ -34,8 +34,8 @@ Ten epochs is a short run. Loss was still falling at the end, so these numbers a
 ## Running it
 
 ```bash
-git clone https://github.com/visalsattar/yolo_detection_app.git
-cd yolo_detection_app
+git clone https://github.com/visalsattar/Underwater_Trash_Detection_with_YOLOv8.git
+cd Underwater_Trash_Detection_with_YOLOv8
 pip install -r requirements.txt
 python app.py
 ```
