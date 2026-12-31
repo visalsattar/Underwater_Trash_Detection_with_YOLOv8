@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, send_from_directory
 from werkzeug.utils import secure_filename
 import os
 import cv2
+import numpy as np
 from ultralytics import YOLO
 
 app = Flask(__name__)
@@ -33,17 +34,30 @@ def upload():
             return predict(path)
     return render_template('upload.html')
 
+def draw_detections(img, result):
+    """Draw the masks, boxes and labels of one YOLO result onto img, in place."""
+    color = (255, 0, 0)
+
+    # masks is None when nothing was detected
+    if result.masks is not None:
+        overlay = img.copy()
+        for polygon in result.masks.xy:
+            if len(polygon):  # a very small mask can have no outline
+                cv2.fillPoly(overlay, [polygon.astype(np.int32)], color)
+        cv2.addWeighted(overlay, 0.4, img, 0.6, 0, dst=img)
+
+    for *xyxy, conf, cls in result.boxes.data:
+        label = f'{CLASS_NAMES[int(cls)]} {conf:.2f}'
+        c1, c2 = (int(xyxy[0]), int(xyxy[1])), (int(xyxy[2]), int(xyxy[3]))
+        cv2.rectangle(img, c1, c2, color, thickness=2)
+        cv2.putText(img, label, (c1[0], c1[1] - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
+
 def predict(image_path):
     img = cv2.imread(image_path)
     results = model(img)
 
     for result in results:
-        for *xyxy, conf, cls in result.boxes.data:
-            label = f'{CLASS_NAMES[int(cls)]} {conf:.2f}'
-            color = (255, 0, 0)
-            c1, c2 = (int(xyxy[0]), int(xyxy[1])), (int(xyxy[2]), int(xyxy[3]))
-            cv2.rectangle(img, c1, c2, color, thickness=2)
-            cv2.putText(img, label, (c1[0], c1[1] - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
+        draw_detections(img, result)
 
     output_filename = os.path.basename(image_path)
     output_path = os.path.join(APP_ROOT, 'static', 'predicted', output_filename)
