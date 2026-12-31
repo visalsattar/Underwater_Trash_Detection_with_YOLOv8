@@ -1,5 +1,7 @@
 # Underwater Trash Detection with YOLOv8
 
+Personal project, Feb to Dec 2024
+
 A Flask web app that takes an uploaded image, runs a fine-tuned YOLOv8 segmentation model on it, and returns the image with labelled bounding boxes. The model was trained to find trash in underwater footage: bags, bottles, cans, nets, rope, wreckage and similar debris. It also recognises marine life and ROVs so they aren't mistaken for trash.
 
 ## Model
@@ -8,7 +10,7 @@ A Flask web app that takes an uploaded image, runs a fine-tuned YOLOv8 segmentat
 |---|---|
 | Base model | `yolov8s-seg` (Ultralytics) |
 | Dataset | TrashCan underwater trash dataset (Roboflow export, v3) |
-| Classes | 22: 16 trash types, 6 non-trash (crab, eel, fish, shells, starfish, other animals, plant, ROV) |
+| Classes | 22: 14 trash types, 8 non-trash (crab, eel, fish, shells, starfish, other animals, plant, ROV) |
 | Training | 10 epochs, batch 8, 640 px, Google Colab |
 
 Validation results after the final epoch:
