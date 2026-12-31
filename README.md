@@ -2,7 +2,7 @@
 
 Personal project, Feb to Dec 2024
 
-A Flask web app that takes an uploaded image, runs a fine-tuned YOLOv8 segmentation model on it, and returns the image with labelled bounding boxes. The model was trained to find trash in underwater footage: bags, bottles, cans, nets, rope, wreckage and similar debris. It also recognises marine life and ROVs so they aren't mistaken for trash.
+A Flask web app that takes an uploaded image, runs a fine-tuned YOLOv8 segmentation model on it, and returns the image with segmentation masks and labelled bounding boxes. The model was trained to find trash in underwater footage: bags, bottles, cans, nets, rope, wreckage and similar debris. It also recognises marine life and ROVs so they aren't mistaken for trash.
 
 ## Model
 
@@ -48,7 +48,6 @@ The trained weights are in `models/best.pt` (the final checkpoint from the 10-ep
 
 ## Limitations
 
-- The app draws bounding boxes only. The model also predicts segmentation masks, but the app doesn't render them yet.
 - Upload filenames are sanitised and limited to image types, and debug mode is off unless `FLASK_DEBUG=1` is set. It still uses Flask's development server, so it isn't meant for public deployment.
 - The model was trained on underwater images, so expect weak results on photos of trash on land.
 
